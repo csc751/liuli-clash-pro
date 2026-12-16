@@ -180,7 +180,7 @@ key.password=your_key_password
 
 ### 文档站
 
-琉璃 Clash Pro 的在线文档使用 VitePress 编写，位于 `docs-site/`，推送到 `main` 分支后由 GitHub Actions 自动部署到 GitHub Pages：
+琉璃 Clash Pro 的在线文档使用 VitePress 编写，位于 `docs-site/`，构建产物发布到 GitHub Pages 的 `gh-pages` 分支：
 
 - 中文：https://csc751.github.io/liuli-clash-pro/
 - English：https://csc751.github.io/liuli-clash-pro/en/
@@ -192,6 +192,19 @@ cd docs-site
 npm install
 npm run docs:dev
 ```
+
+发布站点：
+
+```bash
+cd docs-site
+npm run docs:build
+# 将 .vitepress/dist 内容发布到 gh-pages 分支
+```
+
+在线文档：
+
+- 中文：https://csc751.github.io/liuli-clash-pro/
+- English：https://csc751.github.io/liuli-clash-pro/en/
 
 ### 关于
 
