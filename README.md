@@ -178,6 +178,21 @@ key.password=your_key_password
 - **构建时内存占用高**：任务结束后执行 `./gradlew --stop`，或直接结束残留的 Gradle / Kotlin daemon 进程。
 - **壁纸只在部分页面出现**：壁纸通过 `BaseActivity` 的页面容器统一挂载；新增页面继承 `BaseActivity` 即可自动带上，关于页按设计不显示。
 
+### 文档站
+
+琉璃 Clash Pro 的在线文档使用 VitePress 编写，位于 `docs-site/`，推送到 `main` 分支后由 GitHub Actions 自动部署到 GitHub Pages：
+
+- 中文：https://csc751.github.io/liuli-clash-pro/
+- English：https://csc751.github.io/liuli-clash-pro/en/
+
+本地预览：
+
+```bash
+cd docs-site
+npm install
+npm run docs:dev
+```
+
 ### 关于
 
 - 基于 [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)（原版 v2.11.38）
