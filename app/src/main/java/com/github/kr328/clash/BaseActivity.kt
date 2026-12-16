@@ -2,9 +2,13 @@ package com.github.kr328.clash
 
 import android.app.ActivityManager
 import android.content.res.Configuration
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.getSystemService
@@ -20,6 +24,7 @@ import com.github.kr328.clash.design.ui.DayNight
 import com.github.kr328.clash.design.util.resolveThemedBoolean
 import com.github.kr328.clash.design.util.resolveThemedColor
 import com.github.kr328.clash.design.util.showExceptionToast
+import com.github.kr328.clash.design.R as DesignR
 import com.github.kr328.clash.remote.Broadcasts
 import com.github.kr328.clash.remote.Remote
 import com.github.kr328.clash.util.ActivityResultLifecycle
@@ -30,7 +35,6 @@ import java.util.*
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
-import com.github.kr328.clash.design.R
 
 abstract class BaseActivity<D : Design<*>> : AppCompatActivity(),
     CoroutineScope by MainScope(),
@@ -44,12 +48,36 @@ abstract class BaseActivity<D : Design<*>> : AppCompatActivity(),
     protected var design: D? = null
         set(value) {
             field = value
+            // AboutCompose paints its own OS3 gradient; every other page sits on the built-in wallpaper.
+            val skipWallpaper = value?.root?.tag == "liuli_about_page"
             if (value != null) {
-                setContentView(value.root)
+                setContentView(if (skipWallpaper) value.root else wrapWithWallpaper(value.root))
             } else {
                 setContentView(View(this))
             }
         }
+
+    /** Full-bleed center-crop wallpaper behind a page, no stretching and no black bars. */
+    private fun wrapWithWallpaper(content: View): View {
+        val container = FrameLayout(this)
+        val wallpaper = ImageView(this).apply {
+            setImageResource(R.drawable.liuli_wallpaper)
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            setBackgroundColor(Color.BLACK)
+        }
+        container.addView(wallpaper, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        // Dark theme text is white; put a translucent scrim between the light wallpaper and
+        // the page so labels stay readable. Light theme text is dark and needs no scrim.
+        val scrim = View(this).apply { setBackgroundColor(Color.argb(150, 0, 0, 0)) }
+        container.addView(scrim, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        scrim.visibility = if (queryDayNight() == DayNight.Night) View.VISIBLE else View.GONE
+        content.setBackgroundColor(Color.TRANSPARENT)
+        container.addView(content, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        return container
+    }
 
     private var defer: suspend () -> Unit = {}
     private var deferRunning = false
@@ -199,8 +227,8 @@ abstract class BaseActivity<D : Design<*>> : AppCompatActivity(),
     private fun applyDayNight(config: Configuration = resources.configuration) {
         val dayNight = queryDayNight(config)
         when (dayNight) {
-            DayNight.Night -> theme.applyStyle(R.style.AppThemeDark, true)
-            DayNight.Day -> theme.applyStyle(R.style.AppThemeLight, true)
+            DayNight.Night -> theme.applyStyle(DesignR.style.AppThemeDark, true)
+            DayNight.Day -> theme.applyStyle(DesignR.style.AppThemeLight, true)
         }
 
         window.isAllowForceDarkCompat = false

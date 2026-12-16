@@ -6,6 +6,7 @@ plugins {
     kotlin("android")
     kotlin("kapt")
     id("com.android.application")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 dependencies {
@@ -26,6 +27,20 @@ dependencies {
     implementation(libs.google.material)
     implementation(libs.quickie.bundled)
     implementation(libs.androidx.activity.ktx)
+    implementation("androidx.compose.ui:ui:1.10.5")
+    implementation("androidx.compose.foundation:foundation:1.10.5")
+    implementation("androidx.compose.ui:ui-graphics:1.10.5")
+    implementation("androidx.compose.runtime:runtime:1.10.5")
+    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation(files("local-aars/backdrop.aar"))
+    implementation(files("local-aars/shapes.aar"))
+    implementation("top.yukonga.miuix.kmp:miuix-ui-android:0.9.0")
+    implementation("top.yukonga.miuix.kmp:miuix-preference-android:0.9.0")
+}
+configurations.all {
+    resolutionStrategy.eachDependency {
+        // Keep Compose versions as requested by dependencies (miuix needs newer runtime artifacts).
+    }
 }
 
 tasks.getByName("clean", type = Delete::class) {
@@ -57,15 +72,7 @@ task("downloadGeoFiles") {
     }
 }
 
-afterEvaluate {
-    val downloadGeoFilesTask = tasks["downloadGeoFiles"]
-
-    tasks.forEach {
-        if (it.name.startsWith("assemble")) {
-            it.dependsOn(downloadGeoFilesTask)
-        }
-    }
-}
+// geo assets were extracted from the original APK; no download needed
 
 tasks.getByName("clean", type = Delete::class) {
     delete(file(geoFilesDownloadDir))
