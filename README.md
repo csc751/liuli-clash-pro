@@ -216,6 +216,14 @@ npm run docs:build
   <sub>Built with ☕ and 琉璃.</sub>
 </div>
 
+<div align="center">
+
+### 如果这个项目让你少痛苦了一点，点个 Star 吧 ⭐
+
+[![Star History Chart](https://api.star-history.com/svg?repos=csc751/liuli-clash-pro&type=Date)](https://github.com/csc751)
+
+</div>
+
 <details>
 <summary><h3 style="display:inline">English</h3></summary>
 
@@ -381,6 +389,16 @@ Then:
 - License: [GPL-3.0](LICENSE)
 
 > Liuli Clash Pro is a community fork and is not affiliated with MetaCubeX. Upstream copyrights belong to their original authors; this project is released under GPL-3.0 as well.
+
+---
+
+<div align="center">
+
+### If this project made your day a little less painful, give it a Star ⭐
+
+[![Star History Chart](https://api.star-history.com/svg?repos=csc751/liuli-clash-pro&type=Date)](https://github.com/csc751)
+
+</div>
 
 </details>
 
