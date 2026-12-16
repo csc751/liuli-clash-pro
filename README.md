@@ -201,11 +201,6 @@ npm run docs:build
 # 将 .vitepress/dist 内容发布到 gh-pages 分支
 ```
 
-在线文档：
-
-- 中文：https://csc751.github.io/liuli-clash-pro/
-- English：https://csc751.github.io/liuli-clash-pro/en/
-
 ### 关于
 
 - 基于 [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)（原版 v2.11.38）
