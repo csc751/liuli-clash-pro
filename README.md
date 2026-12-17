@@ -131,8 +131,8 @@ gradlew.bat :app:assembleMetaDebug
 产物在：
 
 ```
-app/build/outputs/apk/meta/debug/liuli-clash-2.11.38-meta-arm64-v8a-debug.apk
-app/build/outputs/apk/meta/debug/liuli-clash-2.11.38-meta-universal-debug.apk
+app/build/outputs/apk/meta/debug/liuli-clash-2.11.39-meta-arm64-v8a-debug.apk
+app/build/outputs/apk/meta/debug/liuli-clash-2.11.39-meta-universal-debug.apk
 ```
 
 - **meta** 是琉璃 Clash Pro 使用的变体（包名 `com.liuli.clash.pro`，版本名后缀 `.Pro`）。
@@ -142,7 +142,7 @@ app/build/outputs/apk/meta/debug/liuli-clash-2.11.38-meta-universal-debug.apk
 #### 5. 安装
 
 ```bash
-adb install -r app/build/outputs/apk/meta/debug/liuli-clash-2.11.38-meta-arm64-v8a-debug.apk
+adb install -r app/build/outputs/apk/meta/debug/liuli-clash-2.11.39-meta-arm64-v8a-debug.apk
 ```
 
 或把 APK 传到手机后手动安装。
@@ -177,6 +177,20 @@ key.password=your_key_password
 - **依赖下载慢**：根 `build.gradle.kts` 已优先使用阿里云镜像（`maven.aliyun.com`），仍慢可自行调整仓库顺序或配置代理。
 - **构建时内存占用高**：任务结束后执行 `./gradlew --stop`，或直接结束残留的 Gradle / Kotlin daemon 进程。
 - **壁纸只在部分页面出现**：壁纸通过 `BaseActivity` 的页面容器统一挂载；新增页面继承 `BaseActivity` 即可自动带上，关于页按设计不显示。
+
+### 更新日志
+
+> 时间轴从 v2.11.38 开始记录。版本号规则：`2.11.38` 为基线版本，后续每版递增 `0.00.01`。
+
+#### v2.11.39 · 2026-12-17
+- **miuix 组件范围继续扩大**：设置主页、应用设置、网络设置、覆写设置、Meta 特性设置、访问控制、日志列表页与日志详情页全部迁移到真实 miuix 组件。
+- 设置相关页面改用 miuix `Scaffold`、`TopAppBar`、`Card`、`ArrowPreference`、`SwitchPreference`、`TextField`、`TextButton`、`OverlayDialog`/`WindowDialog` 等组件，输入弹窗和确认弹窗统一为 miuix 风格，并修复键盘遮挡、下拉菜单锚定与宽度问题。
+- 日志页改为 miuix 卡片列表：进入日志 Tab 时，如果正在记录日志会自动打开实时日志页；停止记录后返回带底部导航栏的主界面日志 Tab；修复清空日志确认弹窗动画与底栏重叠问题。
+- 应用版本从 `2.11.38` 提升到 `2.11.39`（versionCode `211038` → `211039`）。
+
+#### v2.11.38 · 基础版本
+- 基于 Clash Meta for Android v2.11.38 的琉璃 Clash Pro 界面重做版本：液态玻璃底栏、miuix 风格首页卡片、内置壁纸、动画关于页和新图标。
+- 保留原版完整代理内核、订阅、代理组、规则/全局/直连模式、日志、访问控制与 Meta 特性能力。
 
 ### 文档站
 
@@ -334,8 +348,8 @@ On Windows use `gradlew.bat :app:assembleMetaDebug`.
 Outputs:
 
 ```
-app/build/outputs/apk/meta/debug/liuli-clash-2.11.38-meta-arm64-v8a-debug.apk
-app/build/outputs/apk/meta/debug/liuli-clash-2.11.38-meta-universal-debug.apk
+app/build/outputs/apk/meta/debug/liuli-clash-2.11.39-meta-arm64-v8a-debug.apk
+app/build/outputs/apk/meta/debug/liuli-clash-2.11.39-meta-universal-debug.apk
 ```
 
 - **meta** is the Liuli Clash Pro flavour (package `com.liuli.clash.pro`, version suffix `.Pro`).
@@ -345,7 +359,7 @@ app/build/outputs/apk/meta/debug/liuli-clash-2.11.38-meta-universal-debug.apk
 #### 5. Install
 
 ```bash
-adb install -r app/build/outputs/apk/meta/debug/liuli-clash-2.11.38-meta-arm64-v8a-debug.apk
+adb install -r app/build/outputs/apk/meta/debug/liuli-clash-2.11.39-meta-arm64-v8a-debug.apk
 ```
 
 Or copy the APK to the phone and install it manually.
@@ -380,6 +394,20 @@ Then:
 - **Slow dependency downloads**: the root `build.gradle.kts` already prefers Aliyun mirrors (`maven.aliyun.com`); adjust repository order or configure a proxy if still slow.
 - **High build memory**: run `./gradlew --stop` after building, or kill leftover Gradle/Kotlin daemon processes.
 - **Wallpaper missing on some screens**: it is attached by `BaseActivity`'s content wrapper; new screens extending `BaseActivity` get it automatically, while the About page intentionally keeps its gradient.
+
+### Changelog
+
+> Timeline starts from v2.11.38. Versioning rule: `2.11.38` is the baseline; each release bumps by `0.00.01`.
+
+#### v2.11.39 · 2026-12-17
+- **miuix component coverage expanded further**: the settings home, app settings, network settings, override settings, Meta feature settings, access control, log history page and log detail page are all migrated to real miuix components.
+- Settings screens now use miuix `Scaffold`, `TopAppBar`, `Card`, `ArrowPreference`, `SwitchPreference`, `TextField`, `TextButton`, `OverlayDialog`/`WindowDialog` and related components; input and confirmation dialogs follow miuix style, with keyboard overlap, dropdown anchoring and width fixes.
+- The log page uses miuix card lists: entering the Logs tab while recording opens the live log screen automatically; stopping recording returns to the tabbed main Logs screen with the bottom bar; fixed confirmation dialog animation and overlap with the floating bottom bar.
+- App version bumped from `2.11.38` to `2.11.39` (versionCode `211038` → `211039`).
+
+#### v2.11.38 · baseline
+- Liuli Clash Pro interface redesign based on Clash Meta for Android v2.11.38: liquid glass bottom bar, miuix-style home cards, built-in wallpaper, animated About page and new icons.
+- Keeps the complete upstream proxy core, profiles, proxy groups, rule/global/direct modes, logs, access control and Meta features.
 
 ### About
 

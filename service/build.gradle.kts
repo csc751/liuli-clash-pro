@@ -2,15 +2,11 @@ plugins {
     kotlin("android")
     id("kotlinx-serialization")
     id("com.android.library")
-    id("com.google.devtools.ksp")
 }
 
 dependencies {
     implementation(project(":core"))
     implementation(project(":common"))
-
-    ksp(libs.kaidl.compiler)
-    ksp(libs.androidx.room.compiler)
 
     implementation(libs.kotlin.coroutine)
     implementation(libs.kotlin.serialization.json)
@@ -19,13 +15,12 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     implementation(libs.kaidl.runtime)
     implementation(libs.rikkax.multiprocess)
+    implementation(files("libs/room-generated.jar"))
 }
 
-afterEvaluate {
-    android {
-        libraryVariants.forEach {
-            sourceSets[it.name].kotlin.srcDir(buildDir.resolve("generated/ksp/${it.name}/kotlin"))
-            sourceSets[it.name].java.srcDir(buildDir.resolve("generated/ksp/${it.name}/java"))
-        }
+android {
+    sourceSets.getByName("main") {
+        java.srcDir("src/generated")
+        kotlin.srcDir("src/generated")
     }
 }

@@ -2,6 +2,7 @@ package com.github.kr328.clash
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.content.ServiceConnection
 import android.net.Uri
 import android.os.IBinder
@@ -14,6 +15,7 @@ import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.common.util.ticker
 import com.github.kr328.clash.core.model.LogMessage
 import com.github.kr328.clash.design.LogcatDesign
+import com.github.kr328.clash.glasscompose.settings.LogcatMiuixDesign
 import com.github.kr328.clash.design.dialog.withModelProgressBar
 import com.github.kr328.clash.design.model.LogFile
 import com.github.kr328.clash.design.ui.ToastDuration
@@ -30,7 +32,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 import com.github.kr328.clash.design.R
 
-class LogcatActivity : BaseActivity<LogcatDesign>() {
+class LogcatActivity : BaseActivity<LogcatMiuixDesign>() {
     private var conn: ServiceConnection? = null
 
     override suspend fun main() {
@@ -53,7 +55,7 @@ class LogcatActivity : BaseActivity<LogcatDesign>() {
             return showInvalid()
         }
 
-        val design = LogcatDesign(this, false)
+        val design = LogcatMiuixDesign(this, streaming = false, darkMode = uiStore.darkMode, onBack = { finish() })
 
         setContentDesign(design)
 
@@ -92,7 +94,7 @@ class LogcatActivity : BaseActivity<LogcatDesign>() {
     }
 
     private suspend fun mainStreaming() {
-        val design = LogcatDesign(this, true)
+        val design = LogcatMiuixDesign(this, streaming = true, darkMode = uiStore.darkMode, onBack = { finish() })
 
         setContentDesign(design)
 
@@ -112,7 +114,16 @@ class LogcatActivity : BaseActivity<LogcatDesign>() {
                     when (it) {
                         LogcatDesign.Request.Close -> {
                             stopService(LogcatService::class.intent)
-                            startActivity(LogsActivity::class.intent)
+                            // Return to the tabbed MainActivity logs page instead of the
+                            // standalone LogsActivity, which has no bottom navigation bar.
+                            val target = MainActivity::class.intent.apply {
+                                addFlags(
+                                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+                                )
+                                putExtra(MainActivity.EXTRA_OPEN_LOGS_HISTORY, true)
+                            }
+                            startActivity(target)
                             finish()
                         }
                         else -> Unit

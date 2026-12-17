@@ -21,6 +21,7 @@ import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.common.util.ticker
 import com.github.kr328.clash.design.MainDesign
 import com.github.kr328.clash.design.LogsDesign
+import com.github.kr328.clash.glasscompose.settings.LogsMiuixDesign
 import com.github.kr328.clash.design.SettingsDesign
 import com.github.kr328.clash.design.ProxyDesign
 import com.github.kr328.clash.design.model.LogFile
@@ -58,8 +59,8 @@ import com.github.kr328.clash.design.R as DesignR
 class MainActivity : BaseActivity<MainDesign>() {
     private lateinit var pageHost: FrameLayout
     private lateinit var mainPage: MainDesign
-    private var logsPage: LogsDesign? = null
-    private var settingsPage: SettingsDesign? = null
+    private var logsPage: LogsMiuixDesign? = null
+    private var settingsPage: com.github.kr328.clash.glasscompose.settings.SettingsMiuixDesign? = null
     private var logsJob: Job? = null
     private var settingsJob: Job? = null
     private var aboutPage: android.view.View? = null
@@ -86,6 +87,8 @@ class MainActivity : BaseActivity<MainDesign>() {
 
         mainPage = design
 
+        val openLogsOnCreate = consumeOpenLogsHistoryIntent(intent)
+
         // Host the three bottom-tab pages inside this Activity so the floating bar stays visible.
         val parent = design.root.parent as ViewGroup
         parent.removeView(design.root)
@@ -106,6 +109,10 @@ class MainActivity : BaseActivity<MainDesign>() {
         // pageHost is passed in so the tabs can sample its live drawing content as backdrop.
         tabHandle = LiquidGlassCompose.attach(parent, pageHost) { index ->
             switchPage(index)
+        }
+
+        if (openLogsOnCreate) {
+            switchPage(1, allowLiveLogcat = false)
         }
 
         // Host the SukiSU-style "running" status card inside the home page and bind live state.
@@ -197,10 +204,13 @@ class MainActivity : BaseActivity<MainDesign>() {
         }
     }
 
-    private fun switchPage(index: Int) {
+    private fun switchPage(index: Int, allowLiveLogcat: Boolean = true) {
         if (currentTab == index) {
             if (index == 0 && proxyVisible) {
                 closeProxyPage()
+            }
+            if (index == 1 && !allowLiveLogcat) {
+                logsPage?.let { refreshLogs(it) }
             }
             return
         }
@@ -212,7 +222,15 @@ class MainActivity : BaseActivity<MainDesign>() {
         when (index) {
             0 -> showPage(mainPage.root)
             1 -> {
-                val page = logsPage ?: LogsDesign(this).also { logs ->
+                // If logcat recording is running, tapping Logs should return to the live
+                // capture screen rather than showing the history page.
+                if (allowLiveLogcat && LogcatService.running) {
+                    tabHandle?.select(0)
+                    currentTab = 0
+                    startActivity(LogcatActivity::class.intent)
+                    return
+                }
+                val page = logsPage ?: LogsMiuixDesign(this, darkMode = uiStore.darkMode, embedded = true).also { logs ->
                     logsPage = logs
                     logs.root.visibility = View.GONE
                     hideBackArrow(logs.root)
@@ -246,7 +264,7 @@ class MainActivity : BaseActivity<MainDesign>() {
                 refreshLogs(page)
             }
             2 -> {
-                val page = settingsPage ?: SettingsDesign(this).also { settings ->
+                val page = settingsPage ?: com.github.kr328.clash.glasscompose.settings.SettingsMiuixDesign(this, true, darkMode = uiStore.darkMode).also { settings ->
                     settingsPage = settings
                     settings.root.visibility = View.GONE
                     hideBackArrow(settings.root)
@@ -418,7 +436,7 @@ class MainActivity : BaseActivity<MainDesign>() {
         }
     }
 
-    private fun refreshLogs(design: LogsDesign) {
+    private fun refreshLogs(design: LogsMiuixDesign) {
         launch(Dispatchers.IO) {
             val files = cacheDir.resolve("logs").listFiles()?.toList()
                 ?.mapNotNull { LogFile.parseFromFileName(it.name) }
@@ -427,7 +445,7 @@ class MainActivity : BaseActivity<MainDesign>() {
         }
     }
 
-    private fun loadLogs(design: LogsDesign) {
+    private fun loadLogs(design: LogsMiuixDesign) {
         launch(Dispatchers.IO) {
             val files = cacheDir.resolve("logs").listFiles()?.toList()
                 ?.mapNotNull { LogFile.parseFromFileName(it.name) }
@@ -445,6 +463,20 @@ class MainActivity : BaseActivity<MainDesign>() {
             layoutParams = layoutParams.apply {
                 width = (22 * resources.displayMetrics.density).toInt()
             }
+        }
+    }
+
+    private fun consumeOpenLogsHistoryIntent(intent: Intent?): Boolean {
+        if (intent?.getBooleanExtra(EXTRA_OPEN_LOGS_HISTORY, false) != true) return false
+        intent.removeExtra(EXTRA_OPEN_LOGS_HISTORY)
+        return true
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (::mainPage.isInitialized && tabHandle != null && consumeOpenLogsHistoryIntent(intent)) {
+            switchPage(1, allowLiveLogcat = false)
         }
     }
 
@@ -667,5 +699,9 @@ class MainActivity : BaseActivity<MainDesign>() {
             .build()
 
         ShortcutManagerCompat.setDynamicShortcuts(this, listOf(toggle, start, stop))
+    }
+
+    companion object {
+        const val EXTRA_OPEN_LOGS_HISTORY = "com.github.kr328.clash.extra.OPEN_LOGS_HISTORY"
     }
 }

@@ -3,23 +3,21 @@ package com.github.kr328.clash
 import android.content.ComponentName
 import android.content.pm.PackageManager
 import com.github.kr328.clash.common.util.componentName
-import com.github.kr328.clash.design.AppSettingsDesign
-import com.github.kr328.clash.design.model.Behavior
 import com.github.kr328.clash.design.store.UiStore.Companion.mainActivityAlias
-import com.github.kr328.clash.service.store.ServiceStore
-import com.github.kr328.clash.util.ApplicationObserver
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.selects.select
 
-class AppSettingsActivity : BaseActivity<AppSettingsDesign>(), Behavior {
+class AppSettingsActivity : BaseActivity<com.github.kr328.clash.glasscompose.settings.AppSettingsMiuixDesign>(), com.github.kr328.clash.design.model.Behavior {
     override suspend fun main() {
-        val design = AppSettingsDesign(
+        val design = com.github.kr328.clash.glasscompose.settings.AppSettingsMiuixDesign(
             this,
             uiStore,
-            ServiceStore(this),
+            com.github.kr328.clash.service.store.ServiceStore(this),
             this,
             clashRunning,
             ::onHideIconChange,
+            darkMode = uiStore.darkMode,
+            onBack = { finish() },
         )
 
         setContentDesign(design)
@@ -34,7 +32,7 @@ class AppSettingsActivity : BaseActivity<AppSettingsDesign>(), Behavior {
                     }
                 }
                 design.requests.onReceive {
-                    ApplicationObserver.createdActivities.forEach {
+                    com.github.kr328.clash.util.ApplicationObserver.createdActivities.forEach {
                         it.recreate()
                     }
                 }

@@ -6,7 +6,6 @@ import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import com.github.kr328.clash.core.Clash
-import com.github.kr328.clash.design.MetaFeatureSettingsDesign
 import com.github.kr328.clash.util.clashDir
 import com.github.kr328.clash.util.withClash
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -19,7 +18,7 @@ import java.io.FileOutputStream
 import com.github.kr328.clash.design.R
 
 
-class MetaFeatureSettingsActivity : BaseActivity<MetaFeatureSettingsDesign>() {
+class MetaFeatureSettingsActivity : BaseActivity<com.github.kr328.clash.glasscompose.settings.MetaFeatureSettingsMiuixDesign>() {
     override suspend fun main() {
         val configuration = withClash { queryOverride(Clash.OverrideSlot.Persist) }
 
@@ -29,9 +28,11 @@ class MetaFeatureSettingsActivity : BaseActivity<MetaFeatureSettingsDesign>() {
             }
         }
 
-        val design = MetaFeatureSettingsDesign(
+        val design = com.github.kr328.clash.glasscompose.settings.MetaFeatureSettingsMiuixDesign(
             this,
-            configuration
+            configuration,
+            darkMode = uiStore.darkMode,
+            onBack = { finish() },
         )
 
         setContentDesign(design)
@@ -43,7 +44,7 @@ class MetaFeatureSettingsActivity : BaseActivity<MetaFeatureSettingsDesign>() {
                 }
                 design.requests.onReceive {
                     when (it) {
-                        MetaFeatureSettingsDesign.Request.ResetOverride -> {
+                        com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ResetOverride -> {
                             if (design.requestResetConfirm()) {
                                 defer {
                                     withClash {
@@ -53,29 +54,29 @@ class MetaFeatureSettingsActivity : BaseActivity<MetaFeatureSettingsDesign>() {
                                 finish()
                             }
                         }
-                        MetaFeatureSettingsDesign.Request.ImportGeoIp -> {
+                        com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportGeoIp -> {
                             val uri = startActivityForResult(
                                 ActivityResultContracts.GetContent(),
                                 "*/*")
-                            importGeoFile(uri, MetaFeatureSettingsDesign.Request.ImportGeoIp)
+                            importGeoFile(uri, com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportGeoIp)
                         }
-                        MetaFeatureSettingsDesign.Request.ImportGeoSite -> {
+                        com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportGeoSite -> {
                             val uri = startActivityForResult(
                                 ActivityResultContracts.GetContent(),
                                 "*/*")
-                            importGeoFile(uri, MetaFeatureSettingsDesign.Request.ImportGeoSite)
+                            importGeoFile(uri, com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportGeoSite)
                         }
-                        MetaFeatureSettingsDesign.Request.ImportCountry -> {
+                        com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportCountry -> {
                             val uri = startActivityForResult(
                                 ActivityResultContracts.GetContent(),
                                 "*/*")
-                            importGeoFile(uri, MetaFeatureSettingsDesign.Request.ImportCountry)
+                            importGeoFile(uri, com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportCountry)
                         }
-                        MetaFeatureSettingsDesign.Request.ImportASN -> {
+                        com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportASN -> {
                             val uri = startActivityForResult(
                                 ActivityResultContracts.GetContent(),
                                 "*/*")
-                            importGeoFile(uri, MetaFeatureSettingsDesign.Request.ImportASN)
+                            importGeoFile(uri, com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportASN)
                         }
                     }
                 }
@@ -87,7 +88,7 @@ class MetaFeatureSettingsActivity : BaseActivity<MetaFeatureSettingsDesign>() {
         ".metadb", ".db", ".dat", ".mmdb"
     )
 
-    private suspend fun importGeoFile(uri: Uri?, importType: MetaFeatureSettingsDesign.Request) {
+    private suspend fun importGeoFile(uri: Uri?, importType: com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request) {
         val cursor: Cursor? = uri?.let {
             contentResolver.query(it, null, null, null, null, null)
         }
@@ -108,13 +109,13 @@ class MetaFeatureSettingsActivity : BaseActivity<MetaFeatureSettingsDesign>() {
                     return
                 }
                 val outputFileName = when (importType) {
-                    MetaFeatureSettingsDesign.Request.ImportGeoIp ->
+                    com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportGeoIp ->
                         "geoip$ext"
-                    MetaFeatureSettingsDesign.Request.ImportGeoSite ->
+                    com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportGeoSite ->
                         "geosite$ext"
-                    MetaFeatureSettingsDesign.Request.ImportCountry ->
+                    com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportCountry ->
                         "country$ext"
-                    MetaFeatureSettingsDesign.Request.ImportASN ->
+                    com.github.kr328.clash.design.MetaFeatureSettingsDesign.Request.ImportASN ->
                         "ASN$ext"
                     else -> ""
                 }

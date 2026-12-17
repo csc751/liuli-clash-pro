@@ -3,6 +3,7 @@ package com.github.kr328.clash
 import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.common.util.setFileName
 import com.github.kr328.clash.design.LogsDesign
+import com.github.kr328.clash.glasscompose.settings.LogsMiuixDesign
 import com.github.kr328.clash.design.model.LogFile
 import com.github.kr328.clash.util.logsDir
 import kotlinx.coroutines.Dispatchers
@@ -10,10 +11,10 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 
-class LogsActivity : BaseActivity<LogsDesign>() {
+class LogsActivity : BaseActivity<LogsMiuixDesign>() {
 
     override suspend fun main() {
-        val design = LogsDesign(this)
+        val design = LogsMiuixDesign(this, darkMode = uiStore.darkMode, onBack = { finish() })
 
         setContentDesign(design)
 

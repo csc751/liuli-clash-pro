@@ -8,6 +8,7 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import androidx.core.content.getSystemService
 import com.github.kr328.clash.design.AccessControlDesign
+import com.github.kr328.clash.glasscompose.settings.AccessControlMiuixDesign
 import com.github.kr328.clash.design.model.AppInfo
 import com.github.kr328.clash.design.util.toAppInfo
 import com.github.kr328.clash.service.store.ServiceStore
@@ -19,7 +20,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 
-class AccessControlActivity : BaseActivity<AccessControlDesign>() {
+class AccessControlActivity : BaseActivity<AccessControlMiuixDesign>() {
     override suspend fun main() {
         val service = ServiceStore(this)
 
@@ -41,7 +42,7 @@ class AccessControlActivity : BaseActivity<AccessControlDesign>() {
             }
         }
 
-        val design = AccessControlDesign(this, uiStore, selected)
+        val design = AccessControlMiuixDesign(this, uiStore, selected, darkMode = uiStore.darkMode, onBack = { finish() })
 
         setContentDesign(design)
 

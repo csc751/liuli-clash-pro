@@ -1,30 +1,29 @@
 package com.github.kr328.clash
 
 import com.github.kr328.clash.common.util.intent
-import com.github.kr328.clash.design.SettingsDesign
+import com.github.kr328.clash.glasscompose.settings.SettingsMiuixDesign
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.selects.select
 
-class SettingsActivity : BaseActivity<SettingsDesign>() {
+class SettingsActivity : BaseActivity<SettingsMiuixDesign>() {
     override suspend fun main() {
-        val design = SettingsDesign(this)
+        val design = SettingsMiuixDesign(this, darkMode = uiStore.darkMode, onBack = { finish() })
 
         setContentDesign(design)
 
         while (isActive) {
             select<Unit> {
                 events.onReceive {
-
                 }
                 design.requests.onReceive {
                     when (it) {
-                        SettingsDesign.Request.StartApp ->
+                        com.github.kr328.clash.design.SettingsDesign.Request.StartApp ->
                             startActivity(AppSettingsActivity::class.intent)
-                        SettingsDesign.Request.StartNetwork ->
+                        com.github.kr328.clash.design.SettingsDesign.Request.StartNetwork ->
                             startActivity(NetworkSettingsActivity::class.intent)
-                        SettingsDesign.Request.StartOverride ->
+                        com.github.kr328.clash.design.SettingsDesign.Request.StartOverride ->
                             startActivity(OverrideSettingsActivity::class.intent)
-                        SettingsDesign.Request.StartMetaFeature ->
+                        com.github.kr328.clash.design.SettingsDesign.Request.StartMetaFeature ->
                             startActivity(MetaFeatureSettingsActivity::class.intent)
                     }
                 }

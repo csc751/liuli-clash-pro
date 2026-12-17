@@ -282,4 +282,8 @@
     <string name="shortcut_start_long">启动 Clash 服务</string>
     <string name="shortcut_stop_short">停止 Clash</string>
     <string name="shortcut_stop_long">停止 Clash 服务</string>
+    <string name="settings_app_summary">应用外观、行为与运行选项</string>
+    <string name="settings_network_summary">网络、VPN 服务与访问控制</string>
+    <string name="settings_override_summary">覆写连接与 DNS 设置</string>
+    <string name="settings_meta_feature_summary">Meta 核心功能与 Geo 数据库</string>
 </resources>

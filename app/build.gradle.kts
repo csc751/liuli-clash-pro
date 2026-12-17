@@ -36,6 +36,7 @@ dependencies {
     implementation(files("local-aars/shapes.aar"))
     implementation("top.yukonga.miuix.kmp:miuix-ui-android:0.9.0")
     implementation("top.yukonga.miuix.kmp:miuix-preference-android:0.9.0")
+    implementation("androidx.navigationevent:navigationevent-compose:1.0.2")
 }
 configurations.all {
     resolutionStrategy.eachDependency {
