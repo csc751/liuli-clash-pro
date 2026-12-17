@@ -47,6 +47,7 @@ export default defineConfig({
         langMenuLabel: '切换语言',
         nav: [
           { text: '首页', link: '/' },
+          { text: '更新日志', link: '/changelog' },
           { text: '功能导览', link: '/guide/features' },
           { text: '使用教程', link: '/guide/usage' },
           { text: '安装', link: '/guide/install' },
@@ -98,6 +99,7 @@ export default defineConfig({
         langMenuLabel: 'Change language',
         nav: [
           { text: 'Home', link: '/en/' },
+          { text: 'Changelog', link: '/en/changelog' },
           { text: 'Features', link: '/en/guide/features' },
           { text: 'Usage', link: '/en/guide/usage' },
           { text: 'Install', link: '/en/guide/install' },

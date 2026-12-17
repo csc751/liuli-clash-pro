@@ -58,5 +58,5 @@ Clash Meta for Android（原版）使用传统的 Material 界面。琉璃 Clash
 ## 快速开始
 
 - **第一次使用？** 先看 [安装](/guide/install)，再看 [使用教程](/guide/usage)。
-- **想了解改了什么？** 看 [功能导览](/guide/features)。
+- **想了解改了什么？** 看 [更新日志](/changelog) 和 [功能导览](/guide/features)。
 - **想自己编译或部署文档？** 看 [构建与部署](/guide/build)。

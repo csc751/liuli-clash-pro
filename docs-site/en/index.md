@@ -58,5 +58,5 @@ Clash Meta for Android (upstream) ships with a classic Material interface. Liuli
 ## Quick links
 
 - **New here?** Start with [Install](/en/guide/install), then [How to Use](/en/guide/usage).
-- **What changed?** See [Features](/en/guide/features).
+- **What changed?** See [Changelog](/en/changelog) and [Features](/en/guide/features).
 - **Build or deploy the docs?** See [Build & Deploy](/en/guide/build).
